@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Rocha’s English Class: TOEFL Reading 1</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for colorful interactive charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dolphin: {
+              aqua: '#008E97',
+              aquaLight: '#14b4be',
+              aquaDark: '#006870',
+              orange: '#FC4C02',
+              orangeLight: '#ff7034',
+              orangeDark: '#c93a00',
+              navy: '#005778',
+              navyDark: '#003a52',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --aqua: #008E97;
+      --orange: #FC4C02;
+      --navy: #005778;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Shiny Miami Dolphins Border */
+    .shiny-border {
+      position: relative;
+      border: 2px solid var(--aqua);
+      box-shadow: 0 0 10px rgba(0, 142, 151, 0.35), inset 0 0 6px rgba(0, 142, 151, 0.12);
+      transition: all 0.22s ease;
+    }
+
+    .shiny-border:hover:not(.locked-option),
+    .shiny-border:focus-within {
+      border-color: var(--orange);
+      box-shadow: 0 0 14px rgba(252, 76, 2, 0.45), 0 0 6px rgba(0, 142, 151, 0.35);
+    }
+
+    .dark .shiny-border {
+      border-color: #14b4be;
+      box-shadow: 0 0 12px rgba(20, 180, 190, 0.35), inset 0 0 8px rgba(20, 180, 190, 0.12);
+    }
+
+    .dark .shiny-border:hover:not(.locked-option),
+    .dark .shiny-border:focus-within {
+      border-color: #ff7034;
+      box-shadow: 0 0 16px rgba(255, 112, 52, 0.5), 0 0 8px rgba(20, 180, 190, 0.35);
+    }
+
+    /* Selected Answer Option Tint */
+    .option-selected {
+      background-color: rgba(0, 142, 151, 0.18) !important;
+      border-color: #008E97 !important;
+      box-shadow: 0 0 14px rgba(0, 142, 151, 0.5), inset 0 0 10px rgba(0, 142, 151, 0.2) !important;
+    }
+    .dark .option-selected {
+      background-color: rgba(20, 180, 190, 0.26) !important;
+      border-color: #14b4be !important;
+    }
+
+    /* Checked Correct / Incorrect States */
+    .option-correct {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.45) !important;
+    }
+    .option-incorrect {
+      background-color: rgba(239, 68, 68, 0.18) !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.4) !important;
+    }
+
+    /* 3D Tactile Buttons */
+    .btn-3d {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: 'Poppins', 'Inter', sans-serif;
+      font-weight: 700;
+      border-radius: 0.85rem;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn-3d:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      filter: grayscale(35%);
+    }
+
+    .btn-aqua {
+      background: linear-gradient(180deg, #0fa5af 0%, #008E97 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #005b61, 0 8px 16px rgba(0, 142, 151, 0.35);
+    }
+    .btn-aqua:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-aqua:active:not(:disabled) {
+      box-shadow: 0 1px 0 #005b61, 0 3px 6px rgba(0, 142, 151, 0.35);
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #ff6a29 0%, #FC4C02 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #b83500, 0 8px 16px rgba(252, 76, 2, 0.35);
+    }
+    .btn-orange:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .btn-orange:active:not(:disabled) {
+      box-shadow: 0 1px 0 #b83500, 0 3px 6px rgba(252, 76, 2, 0.35);
+    }
+
+    .btn-navy {
+      background: linear-gradient(180deg, #0a749c 0%, #005778 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #003448, 0 8px 16px rgba(0, 87, 120, 0.35);
+    }
+    .btn-navy:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+    .btn-navy:active:not(:disabled) {
+      box-shadow: 0 1px 0 #003448, 0 3px 6px rgba(0, 87, 120, 0.35);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #065f46, 0 8px 16px rgba(16, 185, 129, 0.35);
+    }
+    .btn-emerald:active:not(:disabled) {
+      box-shadow: 0 1px 0 #065f46, 0 3px 6px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Custom subtle scrollbar for passages */
+    .passage-box::-webkit-scrollbar {
+      width: 7px;
+    }
+    .passage-box::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .passage-box::-webkit-scrollbar-thumb {
+      background: rgba(0, 142, 151, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+      body, html {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      header, .no-print, #intro-section, .passage-section {
+        display: none !important;
+      }
+      #results-section {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .dark #results-section,
+      .dark #results-section * {
+        color: #111827 !important;
+        background-color: #ffffff !important;
+        border-color: #d1d5db !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-50 bg-dolphin-navy text-white shadow-lg border-b-4 border-dolphin-orange">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- Title -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-dolphin-aqua flex items-center justify-center shadow-inner border-2 border-white/30 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="font-display font-bold text-base sm:text-xl leading-tight tracking-tight truncate">
+              Mr. Rocha’s English Class: <span class="text-dolphin-orangeLight">TOEFL Reading 1</span>
+            </h1>
+            <p class="text-xs text-cyan-100 hidden sm:block">Interactive Academic Practice • 5 Passages • 50 Questions</p>
+          </div>
+        </div>
+
+        <!-- Timer & Theme Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Countdown Timer -->
+          <div id="timer-badge" class="flex items-center gap-2 bg-slate-900/50 border border-cyan-300/40 px-3 py-1.5 rounded-xl font-mono font-bold text-sm sm:text-base shadow-inner" title="55-Minute Countdown Timer">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-dolphin-orangeLight" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display">55:00</span>
+          </div>
+
+          <!-- Dark/Light Mode Button -->
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" class="btn-3d btn-aqua px-3 py-1.5 text-xs sm:text-sm rounded-xl" aria-label="Toggle Dark or Light Mode">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" class="hidden sm:inline">Dark</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-3">
+        <div class="flex justify-between items-center text-[11px] sm:text-xs font-semibold text-cyan-100 mb-1">
+          <span id="progress-label">Progress: 0 / 50 questions answered (0%)</span>
+          <span id="section-indicator" class="text-dolphin-orangeLight">Introduction</span>
+        </div>
+        <div class="w-full h-3 bg-slate-900/50 rounded-full overflow-hidden border border-white/20 p-[1px]">
+          <div id="progress-bar" class="h-full rounded-full transition-all duration-300 bg-gradient-to-r from-dolphin-aquaLight via-teal-300 to-dolphin-orange" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Toast / Notification Banner (no alert() used) -->
+    <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-dolphin-navy text-white border-2 border-dolphin-orange px-4 py-3 rounded-2xl shadow-2xl flex items-start gap-3">
+      <span id="toast-icon" class="text-xl">ℹ️</span>
+      <p id="toast-text" class="text-sm font-medium leading-snug"></p>
+    </div>
+
+    <!-- SECTION 0: INTRODUCTION -->
+    <section id="intro-section" class="max-w-4xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border-2 border-dolphin-aqua/40 dark:border-dolphin-aqua/50 overflow-hidden">
+        <!-- Hero Image Container (ONLY shown in introduction) -->
+        <div class="bg-gradient-to-br from-dolphin-navy via-dolphin-aquaDark to-dolphin-navyDark p-4 sm:p-6 flex items-center justify-center border-b-4 border-dolphin-orange">
+          <div class="w-full max-w-2xl rounded-2xl overflow-hidden bg-white/10 backdrop-blur-sm p-2 border border-white/25 shadow-lg">
+            <img
+              id="intro-image1"
+              src="Image1.png"
+              alt="TOEFL Reading 1"
+              style="max-width:100%; height:auto; object-fit:contain; display:block; margin:0 auto;"
+              class="rounded-xl"
+              onerror="this.style.display='none'; document.getElementById('image1-fallback').classList.remove('hidden');"
+            />
+            <div id="image1-fallback" class="hidden py-10 px-6 text-center text-white">
+              <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-dolphin-orange/90 flex items-center justify-center shadow-lg">
+                <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <p class="font-display font-bold text-lg">Mr. Rocha’s English Class</p>
+              <p class="text-sm text-cyan-100 mt-1">TOEFL ITP Reading Comprehension • Practice Test 1</p>
+              <p class="text-xs text-cyan-200/80 mt-2">(Place <code>Image1.png</code> in the same folder as this HTML file to display it here.)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Intro Details & Inputs -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="text-center">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-dolphin-aqua/15 text-dolphin-aqua dark:text-dolphin-aquaLight border border-dolphin-aqua/40 mb-2">
+              TOEFL ITP Practice Worksheet
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-dolphin-navy dark:text-white">
+              Welcome! Let’s Get Ready to Read.
+            </h2>
+            <p class="mt-2 text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
+              You will complete <strong>5 academic reading passages</strong> with <strong>50 multiple-choice questions</strong>.
+              Answer choices are automatically shuffled. Once you click <strong>Check Answers</strong> inside an activity, your choices for that passage are locked and graded immediately.
+            </p>
+          </div>
+
+          <!-- Quick Rules Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-dolphin-aqua/30">
+              <div class="text-2xl mb-1">⏱️</div>
+              <div class="font-bold text-sm text-dolphin-navy dark:text-cyan-300">55-Minute Timer</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Starts when you click Start</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-dolphin-aqua/30">
+              <div class="text-2xl mb-1">🔒</div>
+              <div class="font-bold text-sm text-dolphin-navy dark:text-cyan-300">Lock After Checking</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Instant feedback per passage</div>
+            </div>
+            <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-dolphin-aqua/30">
+              <div class="text-2xl mb-1">📊</div>
+              <div class="font-bold text-sm text-dolphin-navy dark:text-cyan-300">CEFR & Charts</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">8 tailored recommendations</div>
+            </div>
+          </div>
+
+          <!-- Student Name & Date Inputs -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+            <div>
+              <label for="student-name" class="block font-display font-bold text-sm text-dolphin-navy dark:text-cyan-200 mb-2">
+                Student Name <span class="text-dolphin-orange">*</span>
+              </label>
+              <input
+                id="student-name"
+                type="text"
+                placeholder="Type your full name..."
+                class="shiny-border w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none"
+              />
+            </div>
+            <div>
+              <label for="student-date" class="block font-display font-bold text-sm text-dolphin-navy dark:text-cyan-200 mb-2">
+                Select Date <span class="text-dolphin-orange">*</span>
+              </label>
+              <input
+                id="student-date"
+                type="date"
+                class="shiny-border w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-medium outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <div class="pt-4 flex justify-center">
+            <button type="button" onclick="startActivity1()" class="btn-3d btn-orange px-8 py-4 text-base sm:text-lg w-full sm:w-auto">
+              <span>Start Activity 1</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASSAGES CONTAINER (Injected dynamically by JS) -->
+    <div id="passages-container" class="hidden space-y-6"></div>
+
+    <!-- RESULTS SECTION -->
+    <section id="results-section" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border-2 border-dolphin-aqua/50 p-6 sm:p-8 print-break-avoid">
+        <!-- Results Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-dolphin-orange/40 pb-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-dolphin-orange/15 text-dolphin-orange border border-dolphin-orange/40 mb-2">
+              Official Score Report
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-dolphin-navy dark:text-white">
+              Mr. Rocha’s English Class: TOEFL Reading 1
+            </h2>
+            <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-600 dark:text-slate-300">
+              <span><strong>Student:</strong> <span id="res-name">—</span></span>
+              <span><strong>Date:</strong> <span id="res-date">—</span></span>
+              <span><strong>Time Used:</strong> <span id="res-time-used">—</span></span>
+              <span><strong>Time Left:</strong> <span id="res-time-left">—</span></span>
+            </div>
+          </div>
+
+          <!-- Print Button -->
+          <div class="no-print flex items-center gap-3">
+            <button type="button" onclick="printResults()" class="btn-3d btn-navy px-5 py-3 text-sm sm:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>Print Results</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-dolphin-aqua to-dolphin-navy text-white shadow-lg">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-100">Overall Score</div>
+            <div id="res-total-score" class="font-display font-extrabold text-3xl sm:text-4xl mt-1">0 / 50</div>
+            <div id="res-percent" class="text-sm font-semibold text-cyan-100 mt-1">0% Accuracy</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-dolphin-orange to-amber-500 text-white shadow-lg">
+            <div class="text-xs font-bold uppercase tracking-wider text-orange-100">Estimated CEFR Level</div>
+            <div id="res-cefr" class="font-display font-extrabold text-3xl sm:text-4xl mt-1">A2</div>
+            <div id="res-cefr-desc" class="text-sm font-semibold text-orange-100 mt-1">Elementary</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white shadow-lg">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Correct Answers</div>
+            <div id="res-correct-count" class="font-display font-extrabold text-3xl sm:text-4xl mt-1">0</div>
+            <div class="text-sm font-semibold text-emerald-100 mt-1">Great effort!</div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-rose-500 to-red-700 text-white shadow-lg">
+            <div class="text-xs font-bold uppercase tracking-wider text-rose-100">Incorrect / Unanswered</div>
+            <div id="res-wrong-count" class="font-display font-extrabold text-3xl sm:text-4xl mt-1">0 / 0</div>
+            <div class="text-sm font-semibold text-rose-100 mt-1">Areas to review</div>
+          </div>
+        </div>
+
+        <!-- Overall Feedback Banner -->
+        <div class="mt-6 p-4 rounded-2xl bg-dolphin-aqua/10 dark:bg-dolphin-aqua/20 border-l-4 border-dolphin-aqua text-slate-800 dark:text-slate-100">
+          <p class="font-bold text-dolphin-navy dark:text-cyan-300 text-sm uppercase tracking-wider mb-1">Overall Performance Feedback</p>
+          <p id="res-overall-feedback" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+          <div class="bg-slate-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 print-break-avoid">
+            <h3 class="font-display font-bold text-base sm:text-lg text-dolphin-navy dark:text-white mb-4">
+              Score by Passage (Out of 10)
+            </h3>
+            <div class="relative h-64 w-full">
+              <canvas id="passageBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 dark:bg-slate-800/70 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 print-break-avoid">
+            <h3 class="font-display font-bold text-base sm:text-lg text-dolphin-navy dark:text-white mb-4">
+              Overall Answer Breakdown
+            </h3>
+            <div class="relative h-64 w-full flex items-center justify-center">
+              <canvas id="breakdownDoughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity-by-Activity Breakdown -->
+        <div class="mt-8 print-break-avoid">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-dolphin-navy dark:text-white mb-4">
+            Activity-by-Activity Results & Feedback
+          </h3>
+          <div id="res-passages-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- 8 Specific Recommendations -->
+        <div class="mt-8 print-break-avoid">
+          <h3 class="font-display font-bold text-lg sm:text-xl text-dolphin-navy dark:text-white mb-4 flex items-center gap-2">
+            <span>🎯</span>
+            <span>8 Specific Recommendations for You</span>
+          </h3>
+          <div id="res-recommendations" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 flex flex-wrap justify-between items-center gap-4 no-print">
+          <button type="button" onclick="reviewPassagesFromResults()" class="btn-3d btn-aqua px-6 py-3 text-sm sm:text-base">
+            ← Review Passages
+          </button>
+          <button type="button" onclick="printResults()" class="btn-3d btn-orange px-6 py-3 text-sm sm:text-base">
+            🖨️ Print Results
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="no-print text-center py-4 text-xs text-slate-500 dark:text-slate-400">
+    Mr. Rocha’s English Class • TOEFL Reading 1 • Miami Dolphins Theme
+  </footer>
+
+  <script>
+    // =========================================================================
+    // DATA: 5 Original TOEFL ITP Reading Passages (10 Questions Each = 50 Total)
+    // =========================================================================
+    const PASSAGES_DATA = [
+      {
+        id: 1,
+        title: "Passage 1: Space Exploration & Mars Rovers",
+        topic: "Space Exploration & Mars Rovers",
+        text: [
+          "Since the mid-1990s, robotic rovers have transformed humanity’s understanding of Mars. Rather than relying solely on orbital satellites, space agencies dispatched wheeled laboratories directly onto the Martian surface to analyze soil, rocks, and atmospheric gases up close. Early missions like Sojourner proved that mobile robots could survive the harsh temperature swings and fine dust storms of the Red Planet. Building on that success, larger rovers such as Spirit, Opportunity, Curiosity, and Perseverance were engineered with nuclear or solar power systems capable of operating for years.",
+          "One of the most significant objectives of modern Mars rovers is searching for signs of ancient microbial life. Geological evidence strongly suggests that billions of years ago, Mars possessed liquid rivers, lakes, and a thicker atmosphere. Curiosity discovered clay minerals in Gale Crater that typically form in neutral-pH water, while Perseverance landed in Jezero Crater—an ancient river delta—to collect rock cores sealed inside titanium tubes. These carefully preserved samples are intended to be retrieved and transported back to Earth by future joint missions.",
+          "Operating a rover millions of miles from Earth presents extraordinary engineering challenges. Because radio signals take between 4 and 24 minutes to travel one way depending on planetary alignment, engineers cannot drive the vehicles in real time with a joystick. Instead, mission teams transmit detailed command sequences each morning, and onboard autonomous navigation software enables the rovers to detect boulders, steep slopes, and hazardous sand traps on their own. Through this remarkable blend of robotics and planetary science, rovers continue to pave the way for eventual human exploration."
+        ],
+        questions: [
+          {
+            q: "What is the main topic of the passage?",
+            skill: "Main Idea",
+            options: [
+              "How robotic rovers have advanced the study and exploration of Mars",
+              "The reasons humans will colonize Mars within the next decade",
+              "A comparison between Mars's moons and Earth's Moon",
+              "How dust storms permanently destroyed early satellites"
+            ],
+            answer: 0
+          },
+          {
+            q: "According to paragraph 1, what did the Sojourner mission prove?",
+            skill: "Detail",
+            options: [
+              "Mobile robots could operate and survive on the Martian surface",
+              "Liquid oceans still cover parts of Mars today",
+              "Solar panels are impossible to use during Martian winters",
+              "Nuclear reactors are too heavy to launch into space"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'dispatched' in paragraph 1 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["sent", "repaired", "ignored", "delayed"],
+            answer: 0
+          },
+          {
+            q: "Why did NASA choose Jezero Crater as the landing site for Perseverance?",
+            skill: "Detail",
+            options: [
+              "It is an ancient river delta where signs of past life might be preserved",
+              "It is the coldest and windiest region on the planet",
+              "It receives constant sunlight 24 hours a day",
+              "It is completely free of rocks and sand"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'retrieved' in paragraph 2 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["brought back", "melted down", "broken open", "left behind"],
+            answer: 0
+          },
+          {
+            q: "What does the discovery of clay minerals in Gale Crater suggest?",
+            skill: "Inference",
+            options: [
+              "Liquid water with a neutral pH once existed on Mars",
+              "Mars has always been a completely dry desert",
+              "Volcanoes erupted in the crater yesterday",
+              "Modern plants can grow directly in Martian soil"
+            ],
+            answer: 0
+          },
+          {
+            q: "Why can engineers NOT drive Mars rovers in real time using a joystick?",
+            skill: "Detail",
+            options: [
+              "Radio signals take several minutes to travel between Earth and Mars",
+              "The rovers do not have wheels capable of turning left or right",
+              "Astronauts on the Moon block the signal path",
+              "The rovers only move during lunar eclipses"
+            ],
+            answer: 0
+          },
+          {
+            q: "The phrase 'the vehicles' in paragraph 3 refers to:",
+            skill: "Reference",
+            options: ["Mars rovers", "orbital satellites", "titanium tubes", "radio signals"],
+            answer: 0
+          },
+          {
+            q: "How do Mars rovers avoid boulders and steep slopes during a drive?",
+            skill: "Detail",
+            options: [
+              "Using onboard autonomous navigation software",
+              "By waiting for engineers to push them remotely",
+              "By flying over obstacles using jet engines",
+              "By turning off their cameras completely"
+            ],
+            answer: 0
+          },
+          {
+            q: "What can be inferred about the future of Mars exploration from the passage?",
+            skill: "Inference",
+            options: [
+              "Data gathered by rovers will help prepare for future human missions",
+              "Space agencies plan to stop sending robots to Mars immediately",
+              "Rock samples will never be brought back to Earth",
+              "Autonomous software will be replaced by manual joysticks"
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Passage 2: Deep-Sea Bioluminescence & Marine Adaptations",
+        topic: "Deep-Sea Bioluminescence",
+        text: [
+          "Below a depth of roughly 200 meters, sunlight rapidly fades, leaving the vast majority of Earth’s ocean in perpetual darkness. Yet this seemingly barren abyss is actually filled with living light. Bioluminescence—the ability of living organisms to produce light through a chemical reaction—is remarkably common among deep-sea creatures, including jellyfish, squid, shrimp, and anglerfish. Scientists estimate that more than 75 percent of organisms inhabiting the mid-water zone can generate their own glow.",
+          "The light is produced when a light-emitting molecule called luciferin reacts with oxygen in the presence of an enzyme known as luciferase. Unlike standard household lightbulbs, which waste much of their energy as heat, bioluminescence is a 'cold light' reaction in which nearly all chemical energy is converted directly into visible light. Most deep-sea glows appear blue or green because those shorter wavelengths travel farthest through seawater, whereas red light is absorbed quickly near the surface.",
+          "Marine animals rely on bioluminescence for survival in three primary ways: hunting, defense, and communication. The deep-sea anglerfish dangles a glowing lure in front of its jaws to attract curious prey straight into its mouth. Conversely, certain species of squid eject clouds of luminous mucus when startled, momentarily blinding predators while they escape. Others use subtle patterns of light along their bellies—a strategy called counter-illumination—to match the faint sunlight filtering down from above, effectively erasing their silhouettes from hunters lurking below."
+        ],
+        questions: [
+          {
+            q: "What is the primary focus of the passage?",
+            skill: "Main Idea",
+            options: [
+              "How and why deep-sea organisms produce bioluminescent light",
+              "The history of submarine engineering in the 20th century",
+              "How coral reefs near the surface absorb red light",
+              "The diet of whales living in shallow coastal waters"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'perpetual' in paragraph 1 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["continuous", "temporary", "colorful", "dangerous"],
+            answer: 0
+          },
+          {
+            q: "According to paragraph 1, roughly what percentage of mid-water organisms are estimated to be bioluminescent?",
+            skill: "Detail",
+            options: ["More than 75 percent", "About 10 percent", "Exactly 50 percent", "Less than 25 percent"],
+            answer: 0
+          },
+          {
+            q: "Why is bioluminescence described as a 'cold light' reaction?",
+            skill: "Detail",
+            options: [
+              "Nearly all of the chemical energy becomes light rather than wasted heat",
+              "It only occurs in freezing Arctic icebergs",
+              "It requires ice crystals to reflect the glow",
+              "It freezes the water immediately around the animal"
+            ],
+            answer: 0
+          },
+          {
+            q: "Why do most deep-sea bioluminescent glows appear blue or green?",
+            skill: "Detail",
+            options: [
+              "Those wavelengths travel farthest through seawater",
+              "Red light is brighter than blue light underwater",
+              "Anglerfish can only see the color yellow",
+              "Luciferin always turns black in oxygen"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'lure' in paragraph 3 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["bait", "shield", "fin", "shell"],
+            answer: 0
+          },
+          {
+            q: "How do some deep-sea squid use bioluminescence for defense?",
+            skill: "Detail",
+            options: [
+              "By releasing clouds of glowing mucus to distract predators",
+              "By boiling the water around their tentacles",
+              "By jumping completely out of the ocean",
+              "By turning their skin bright red to signal danger"
+            ],
+            answer: 0
+          },
+          {
+            q: "What is the purpose of counter-illumination?",
+            skill: "Detail",
+            options: [
+              "To hide an animal's silhouette from predators looking up from below",
+              "To heat up the creature's body during winter migrations",
+              "To attract mating partners from miles away on the surface",
+              "To measure the salt level of surrounding seawater"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'they' in paragraph 3 ('while they escape') refers to:",
+            skill: "Reference",
+            options: ["certain species of squid", "anglerfish", "curious prey", "predators"],
+            answer: 0
+          },
+          {
+            q: "Which of the following can be inferred about red-colored animals in the deep sea?",
+            skill: "Inference",
+            options: [
+              "They are difficult for predators to see because red light does not travel far underwater",
+              "They shine brighter than blue-glowing jellyfish",
+              "They live exclusively above 200 meters depth",
+              "They rely heavily on household-style heat reactions"
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Passage 3: Ancient Roman Engineering & Aqueducts",
+        topic: "Ancient Roman Aqueducts",
+        text: [
+          "The rapid expansion of ancient Rome demanded a reliable supply of fresh water for drinking, public baths, fountains, and agriculture. To meet this need, Roman engineers constructed one of the most impressive infrastructure networks of the ancient world: the aqueduct system. Spanning hundreds of kilometers across valleys, hills, and plains, eleven major aqueducts delivered an estimated one million cubic meters of water into the city of Rome every single day.",
+          "Contrary to popular belief, most Roman aqueducts were not towering stone bridges. In fact, the majority of each aqueduct consisted of underground masonry channels lined with waterproof cement. Bridges supported by iconic semicircular arches were built only when engineers needed to carry water across deep valleys or low-lying terrain. Remarkably, the entire system operated solely by gravity, without mechanical pumps. Surveyors used precision instruments like the chorobates to maintain a gentle, continuous downward slope—often dropping only a few centimeters per kilometer.",
+          "The durability of Roman aqueducts stems largely from their innovative use of concrete, which incorporated volcanic ash known as pozzolana. This mixture hardened into a rock-like material capable of resisting water erosion for centuries. Regular maintenance shafts allowed workers to inspect channels and clear away mineral deposits. Even today, sections of ancient Roman aqueducts—such as the Pont du Gard in France and the Aqua Virgo in Rome, which still feeds the famous Trevi Fountain—stand as enduring monuments to ancient engineering brilliance."
+        ],
+        questions: [
+          {
+            q: "What is the main idea of the passage?",
+            skill: "Main Idea",
+            options: [
+              "Roman aqueducts were brilliantly engineered gravity-fed water systems built to last",
+              "Roman emperors banned public baths to conserve water",
+              "Modern concrete is weaker than all ancient stone walls",
+              "Aqueducts were constructed mainly as military walls against invaders"
+            ],
+            answer: 0
+          },
+          {
+            q: "According to paragraph 1, how much water did Rome’s aqueducts deliver daily?",
+            skill: "Detail",
+            options: [
+              "An estimated one million cubic meters",
+              "About eleven thousand liters",
+              "Only enough for a single royal palace",
+              "Roughly 500 gallons per week"
+            ],
+            answer: 0
+          },
+          {
+            q: "What does the passage reveal about the structure of most Roman aqueducts?",
+            skill: "Detail",
+            options: [
+              "The majority ran underground through waterproof masonry channels",
+              "They were almost entirely made of wooden bridges",
+              "They floated on rivers using hollow boats",
+              "They relied on steam-powered steel pipes"
+            ],
+            answer: 0
+          },
+          {
+            q: "What force powered the movement of water through the aqueducts?",
+            skill: "Detail",
+            options: ["Gravity", "Wind turbines", "Hand-cranked pumps", "Steam engines"],
+            answer: 0
+          },
+          {
+            q: "The word 'precision' in paragraph 2 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["accuracy", "speed", "weight", "expense"],
+            answer: 0
+          },
+          {
+            q: "Why did Roman concrete hold up so well against water erosion?",
+            skill: "Detail",
+            options: [
+              "It included volcanic ash called pozzolana",
+              "It was painted yearly with olive oil",
+              "It was covered completely in gold leaf",
+              "It was baked inside giant brick ovens"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'enduring' in paragraph 3 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["long-lasting", "fragile", "modern", "forgotten"],
+            answer: 0
+          },
+          {
+            q: "What was the purpose of the maintenance shafts mentioned in paragraph 3?",
+            skill: "Detail",
+            options: [
+              "To let workers inspect channels and remove mineral buildup",
+              "To collect rainwater from thunderstorms",
+              "To pump water uphill toward the mountains",
+              "To allow boats to travel between cities"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'which' in paragraph 3 ('which still feeds the famous Trevi Fountain') refers to:",
+            skill: "Reference",
+            options: ["the Aqua Virgo", "the Pont du Gard", "pozzolana", "a maintenance shaft"],
+            answer: 0
+          },
+          {
+            q: "What can be inferred about Roman surveyors based on the passage?",
+            skill: "Inference",
+            options: [
+              "They possessed advanced mathematical and leveling skills",
+              "They built aqueducts randomly without planning the slope",
+              "They worked only inside the city of Rome",
+              "They refused to build underground tunnels"
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Passage 4: Sports Science & Muscle Memory",
+        topic: "Sports Science & Muscle Memory",
+        text: [
+          "Athletes often speak of 'muscle memory'—the uncanny ability to shoot a basketball, swing a baseball bat, or execute a complex soccer dribble smoothly after years of repetition. Although the phrase suggests that muscles literally store thoughts inside their fibers, sports scientists explain that the phenomenon is actually rooted in both the brain and structural changes inside muscle tissue.",
+          "On the neurological side, repeated practice strengthens pathways in the cerebellum and motor cortex. When a beginner first learns a movement, the brain must consciously direct every step, making the action slow and awkward. Over thousands of repetitions, a fatty insulating layer called myelin wraps more thickly around the nerve fibers carrying those signals. Thick myelin allows electrical impulses to travel much faster and more accurately, turning a deliberate skill into an almost automatic reflex.",
+          "Physiologically, muscle tissue itself also retains a kind of 'memory.' Strength training causes muscle fibers to add extra cell nuclei, known as myonuclei, which boost protein synthesis and muscle growth. Even if an athlete takes an extended break due to injury and loses muscle size, those extra myonuclei remain intact for months or even years. Consequently, when training resumes, previously trained athletes regain strength and mass far more rapidly than beginners starting from scratch."
+        ],
+        questions: [
+          {
+            q: "What is the main idea of the passage?",
+            skill: "Main Idea",
+            options: [
+              "Muscle memory involves both faster brain pathways and lasting changes in muscle cells",
+              "Muscles literally contain tiny brains that memorize plays",
+              "Athletes lose all their skill permanently after a one-week break",
+              "Basketball players have more myelin than any other athletes"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'uncanny' in paragraph 1 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["remarkable", "clumsy", "painful", "accidental"],
+            answer: 0
+          },
+          {
+            q: "Which regions of the brain are strengthened by repeated athletic practice?",
+            skill: "Detail",
+            options: [
+              "The cerebellum and motor cortex",
+              "Only the visual lobe",
+              "The outer ear and nasal cavity",
+              "The spinal fluid exclusively"
+            ],
+            answer: 0
+          },
+          {
+            q: "What is the function of myelin in motor learning?",
+            skill: "Detail",
+            options: [
+              "It insulates nerve fibers so signals travel faster and more accurately",
+              "It dissolves bone tissue to make joints lighter",
+              "It stops electrical signals from reaching the muscles",
+              "It replaces oxygen in the bloodstream during sprints"
+            ],
+            answer: 0
+          },
+          {
+            q: "Why does a beginner’s movement often appear slow and awkward?",
+            skill: "Detail",
+            options: [
+              "The brain must consciously control every single step",
+              "Beginners do not have any muscles in their arms",
+              "Myelin permanently blocks athletic growth",
+              "Gravity pulls more strongly on beginners"
+            ],
+            answer: 0
+          },
+          {
+            q: "According to paragraph 3, what do strength-trained muscle fibers gain?",
+            skill: "Detail",
+            options: [
+              "Extra cell nuclei called myonuclei",
+              "Extra layers of waterproof skin",
+              "Additional bones in the forearms",
+              "Hollow chambers filled with air"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'intact' in paragraph 3 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["undamaged and remaining", "completely vanished", "swollen", "frozen"],
+            answer: 0
+          },
+          {
+            q: "The phrase 'those extra myonuclei' in paragraph 3 refers to:",
+            skill: "Reference",
+            options: [
+              "The additional cell nuclei created during strength training",
+              "The fatty layers wrapped around nerve fibers",
+              "The injuries athletes experience during games",
+              "The basketball shots practiced by beginners"
+            ],
+            answer: 0
+          },
+          {
+            q: "What happens when a previously trained athlete resumes lifting after an injury break?",
+            skill: "Detail",
+            options: [
+              "They rebuild strength and muscle size faster than a complete beginner",
+              "They must wait ten years before any muscle grows back",
+              "Their muscles permanently shrink smaller",
+              "They can never regain their old speed"
+            ],
+            answer: 0
+          },
+          {
+            q: "What can be inferred about consistent, correct practice from this passage?",
+            skill: "Inference",
+            options: [
+              "Practicing proper technique repeatedly builds fast, automatic neural habits",
+              "Practicing slowly once a year creates instant Olympic reflexes",
+              "Only professional athletes are born with the ability to grow myonuclei",
+              "Rest periods completely erase all brain learning"
+            ],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Passage 5: Renewable Energy & Next-Gen Battery Tech",
+        topic: "Renewable Energy & Next-Gen Batteries",
+        text: [
+          "Solar panels and wind turbines have become increasingly affordable, supplying a growing share of global electricity. However, renewable energy faces a fundamental hurdle: intermittency. Solar arrays generate peak power at midday rather than at night, and wind farms depend on fluctuating weather patterns. To guarantee reliable electricity around the clock, engineers are racing to develop next-generation energy storage systems that can capture surplus power and release it whenever demand spikes.",
+          "For years, lithium-ion batteries have dominated both electric vehicles and grid storage due to their high energy density. Nevertheless, they carry drawbacks, including reliance on scarce minerals like cobalt, potential fire hazards from liquid electrolytes, and gradual capacity loss. In response, researchers are advancing solid-state batteries, which replace flammable liquids with solid ceramic or polymer materials. Solid-state designs promise faster charging times, longer lifespans, and significantly improved safety.",
+          "Beyond electric vehicles, massive grid-scale alternatives are also emerging. Sodium-ion batteries substitute abundant, inexpensive table-salt elements for lithium, offering a cost-effective solution for stationary power stations. Meanwhile, iron-air batteries utilize a reversible 'rusting' reaction with oxygen to store electricity for up to 100 hours at a fraction of the cost. Together, these breakthroughs are bridging the gap between intermittent clean energy and a fully dependable power grid."
+        ],
+        questions: [
+          {
+            q: "What is the main topic of the passage?",
+            skill: "Main Idea",
+            options: [
+              "Next-generation battery technologies helping solve renewable energy storage challenges",
+              "How coal plants produce cheaper electricity than wind turbines",
+              "The history of gasoline engines in early automobiles",
+              "Why solar panels only work during heavy snowstorms"
+            ],
+            answer: 0
+          },
+          {
+            q: "What problem does the word 'intermittency' in paragraph 1 describe?",
+            skill: "Vocabulary",
+            options: [
+              "Irregular energy production that stops and starts with sunlight or wind",
+              "The high price of copper wire in home construction",
+              "Pollution caused by burning fossil fuels",
+              "Lightning strikes hitting city streetlights"
+            ],
+            answer: 0
+          },
+          {
+            q: "According to paragraph 2, why have lithium-ion batteries been widely used?",
+            skill: "Detail",
+            options: [
+              "They offer high energy density",
+              "They are completely free of minerals",
+              "They are made entirely from iron and water",
+              "They never lose storage capacity"
+            ],
+            answer: 0
+          },
+          {
+            q: "Which of the following is mentioned as a drawback of lithium-ion batteries?",
+            skill: "Detail",
+            options: [
+              "Potential fire hazards from liquid electrolytes",
+              "They cannot fit inside electric cars",
+              "They only work in freezing temperatures",
+              "They require constant sunlight to discharge"
+            ],
+            answer: 0
+          },
+          {
+            q: "How do solid-state batteries differ from traditional lithium-ion batteries?",
+            skill: "Detail",
+            options: [
+              "They replace flammable liquid electrolytes with solid ceramic or polymer materials",
+              "They eliminate all metals and use plastic wires",
+              "They run directly on gasoline backup tanks",
+              "They charge ten times slower than older batteries"
+            ],
+            answer: 0
+          },
+          {
+            q: "The word 'abundant' in paragraph 3 is closest in meaning to:",
+            skill: "Vocabulary",
+            options: ["plentiful", "rare", "poisonous", "expensive"],
+            answer: 0
+          },
+          {
+            q: "What advantage do sodium-ion batteries offer for stationary power stations?",
+            skill: "Detail",
+            options: [
+              "They use inexpensive, widely available elements instead of lithium",
+              "They can power airplanes across the ocean",
+              "They generate wind without turbines",
+              "They weigh less than a single sheet of paper"
+            ],
+            answer: 0
+          },
+          {
+            q: "How do iron-air batteries store electricity?",
+            skill: "Detail",
+            options: [
+              "Through a reversible 'rusting' chemical reaction with oxygen",
+              "By freezing ocean water inside metal tanks",
+              "By spinning magnets with diesel fuel",
+              "By heating glass panels in the desert"
+            ],
+            answer: 0
+          },
+          {
+            q: "The phrase 'these breakthroughs' in paragraph 3 refers to:",
+            skill: "Reference",
+            options: [
+              "Solid-state, sodium-ion, and iron-air battery technologies",
+              "Coal and natural gas power plants",
+              "Fluctuating weather patterns",
+              "Scarce cobalt mines"
+            ],
+            answer: 0
+          },
+          {
+            q: "What can be inferred about the future of clean electricity grids?",
+            skill: "Inference",
+            options: [
+              "A combination of different battery types will make renewable energy more reliable",
+              "Solar panels will be removed because storage is impossible",
+              "One tiny battery will power the entire world for a century",
+              "Electric vehicles will stop using batteries completely"
+            ],
+            answer: 0
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    const TOTAL_SECONDS = 55 * 60;
+    let timeRemaining = TOTAL_SECONDS;
+    let timerInterval = null;
+    let timerStarted = false;
+    let currentSection = 0; // 0 = intro, 1..5 = passages, 6 = results
+
+    // shuffledQuestions[pIdx][qIdx] = { q, skill, options: [{text, isCorrect}], selected: null | optionIndex }
+    let shuffledQuestions = [];
+    let activityChecked = [false, false, false, false, false];
+    let barChartInstance = null;
+    let doughnutChartInstance = null;
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Initialize Shuffled Data
+    function initQuizData() {
+      shuffledQuestions = PASSAGES_DATA.map((p) =>
+        p.questions.map((item) => {
+          const tagged = item.options.map((text, idx) => ({
+            text,
+            isCorrect: idx === item.answer
+          }));
+          return {
+            q: item.q,
+            skill: item.skill,
+            options: shuffleArray(tagged),
+            selected: null
+          };
+        })
+      );
+      renderPassages();
+      // Set default date to today
+      const dateInput = document.getElementById('student-date');
+      if (dateInput && !dateInput.value) {
+        const today = new Date();
+        dateInput.value = today.toISOString().split('T')[0];
+      }
+    }
+
+    // =========================================================================
+    // RENDER PASSAGES
+    // =========================================================================
+    function renderPassages() {
+      const container = document.getElementById('passages-container');
+      container.innerHTML = '';
+
+      PASSAGES_DATA.forEach((passage, pIdx) => {
+        const section = document.createElement('section');
+        section.id = `passage-section-${pIdx + 1}`;
+        section.className = 'passage-section hidden';
+
+        const passageParagraphs = passage.text
+          .map(
+            (para, i) =>
+              `<p class="leading-relaxed text-slate-700 dark:text-slate-200 text-sm sm:text-base mb-4"><span class="inline-block w-6 h-6 text-xs font-bold text-center leading-6 rounded-full bg-dolphin-aqua/15 text-dolphin-aqua dark:text-cyan-300 mr-2">${i + 1}</span>${para}</p>`
+          )
+          .join('');
+
+        const questionsHTML = shuffledQuestions[pIdx]
+          .map((qObj, qIdx) => {
+            const globalNum = pIdx * 10 + qIdx + 1;
+            const letters = ['A', 'B', 'C', 'D'];
+            const optsHTML = qObj.options
+              .map(
+                (opt, oIdx) => `
+                  <button
+                    type="button"
+                    id="opt-${pIdx}-${qIdx}-${oIdx}"
+                    onclick="selectOption(${pIdx}, ${qIdx}, ${oIdx})"
+                    class="shiny-border w-full text-left px-4 py-3 rounded-xl bg-white dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 flex items-start gap-3 text-sm sm:text-base"
+                  >
+                    <span class="shrink-0 w-7 h-7 rounded-lg bg-dolphin-navy text-white font-display font-bold text-xs flex items-center justify-center mt-0.5">${letters[oIdx]}</span>
+                    <span class="flex-1 leading-snug">${opt.text}</span>
+                    <span id="badge-${pIdx}-${qIdx}-${oIdx}" class="shrink-0 text-lg font-bold hidden"></span>
+                  </button>
+                `
+              )
+              .join('');
+
+            return `
+              <div id="q-card-${pIdx}-${qIdx}" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <h4 class="font-display font-bold text-sm sm:text-base text-dolphin-navy dark:text-cyan-200">
+                    <span class="text-dolphin-orange mr-1.5">Q${globalNum}.</span>${qObj.q}
+                  </h4>
+                  <span class="shrink-0 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-dolphin-aqua/15 text-dolphin-aqua dark:text-cyan-300 border border-dolphin-aqua/30">
+                    ${qObj.skill}
+                  </span>
+                </div>
+                <div class="space-y-2.5">
+                  ${optsHTML}
+                </div>
+                <div id="q-feedback-${pIdx}-${qIdx}" class="hidden mt-3 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl"></div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const isLast = pIdx === PASSAGES_DATA.length - 1;
+
+        section.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl border-2 border-dolphin-aqua/40 overflow-hidden">
+            <!-- Passage Banner -->
+            <div class="bg-gradient-to-r from-dolphin-navy to-dolphin-aqua px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2 border-b-4 border-dolphin-orange">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-cyan-100">Activity ${pIdx + 1} of 5</p>
+                <h2 class="font-display font-bold text-lg sm:text-2xl">${passage.title}</h2>
+              </div>
+              <span id="activity-score-badge-${pIdx}" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-white/15 border border-white/30">
+                Not Checked Yet
+              </span>
+            </div>
+
+            <!-- Two-Column Layout on Desktop -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-7">
+              <!-- Passage Text -->
+              <div class="lg:col-span-5">
+                <div class="lg:sticky lg:top-32 bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-5 border-2 border-dolphin-aqua/30 passage-box lg:max-h-[70vh] lg:overflow-y-auto shadow-inner">
+                  <div class="flex items-center gap-2 text-dolphin-orange font-display font-bold text-xs uppercase tracking-wider mb-3">
+                    <span>📖</span> Reading Passage
+                  </div>
+                  ${passageParagraphs}
+                </div>
+              </div>
+
+              <!-- Questions List -->
+              <div class="lg:col-span-7 space-y-5">
+                ${questionsHTML}
+              </div>
+            </div>
+
+            <!-- Navigation & Action Bar -->
+            <div class="bg-slate-100 dark:bg-slate-800/90 px-5 sm:px-7 py-5 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onclick="goToSection(${pIdx === 0 ? 0 : pIdx})"
+                class="btn-3d btn-navy px-5 py-3 text-sm sm:text-base"
+              >
+                ← Previous Activity
+              </button>
+
+              <button
+                type="button"
+                id="check-btn-${pIdx}"
+                onclick="checkActivity(${pIdx})"
+                class="btn-3d btn-emerald px-6 py-3 text-sm sm:text-base"
+              >
+                ✓ Check Answers
+              </button>
+
+              ${
+                !isLast
+                  ? `<button type="button" onclick="goToSection(${pIdx + 2})" class="btn-3d btn-aqua px-5 py-3 text-sm sm:text-base">
+                      Next Activity →
+                    </button>`
+                  : `<button type="button" onclick="submitWorksheet()" class="btn-3d btn-orange px-7 py-3.5 text-sm sm:text-base">
+                      🚀 Submit Worksheet
+                    </button>`
+              }
+            </div>
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+    }
+
+    // =========================================================================
+    // INTERACTIONS: SELECT, CHECK, NAVIGATE, TIMER, THEME
+    // =========================================================================
+    function showToast(message, icon = 'ℹ️') {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 3200);
+    }
+
+    function selectOption(pIdx, qIdx, oIdx) {
+      if (activityChecked[pIdx]) {
+        showToast('This activity is locked because you already checked your answers.', '🔒');
+        return;
+      }
+      shuffledQuestions[pIdx][qIdx].selected = oIdx;
+
+      // Update visual selection
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-${pIdx}-${qIdx}-${i}`);
+        if (btn) {
+          btn.classList.toggle('option-selected', i === oIdx);
+        }
+      }
+      updateProgress();
+    }
+
+    function checkActivity(pIdx) {
+      if (activityChecked[pIdx]) return;
+      activityChecked[pIdx] = true;
+
+      let correctCount = 0;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      shuffledQuestions[pIdx].forEach((qObj, qIdx) => {
+        const correctIdx = qObj.options.findIndex((o) => o.isCorrect);
+        const selIdx = qObj.selected;
+        const fbEl = document.getElementById(`q-feedback-${pIdx}-${qIdx}`);
+
+        qObj.options.forEach((opt, oIdx) => {
+          const btn = document.getElementById(`opt-${pIdx}-${qIdx}-${oIdx}`);
+          const badge = document.getElementById(`badge-${pIdx}-${qIdx}-${oIdx}`);
+          btn.classList.add('locked-option');
+          btn.classList.remove('option-selected');
+
+          if (oIdx === correctIdx) {
+            btn.classList.add('option-correct');
+            badge.textContent = '✔';
+            badge.className = 'shrink-0 text-lg font-bold text-emerald-600 dark:text-emerald-400';
+            badge.classList.remove('hidden');
+          } else if (oIdx === selIdx && selIdx !== correctIdx) {
+            btn.classList.add('option-incorrect');
+            badge.textContent = '✖';
+            badge.className = 'shrink-0 text-lg font-bold text-rose-600 dark:text-rose-400';
+            badge.classList.remove('hidden');
+          }
+        });
+
+        fbEl.classList.remove('hidden');
+        if (selIdx === correctIdx) {
+          correctCount++;
+          fbEl.textContent = 'Correct! Great job.';
+          fbEl.className = 'mt-3 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
+        } else if (selIdx === null) {
+          fbEl.textContent = `Unanswered. The correct answer is ${letters[correctIdx]}.`;
+          fbEl.className = 'mt-3 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+        } else {
+          fbEl.textContent = `Incorrect. The correct answer is ${letters[correctIdx]}.`;
+          fbEl.className = 'mt-3 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300';
+        }
+      });
+
+      const checkBtn = document.getElementById(`check-btn-${pIdx}`);
+      if (checkBtn) {
+        checkBtn.disabled = true;
+        checkBtn.textContent = '🔒 Answers Checked & Locked';
+      }
+
+      const scoreBadge = document.getElementById(`activity-score-badge-${pIdx}`);
+      if (scoreBadge) {
+        scoreBadge.textContent = `Score: ${correctCount} / 10`;
+      }
+
+      showToast(`Activity ${pIdx + 1} checked: ${correctCount}/10. Answers are now locked.`, '✅');
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      shuffledQuestions.forEach((p) => {
+        p.forEach((q) => {
+          if (q.selected !== null) answered++;
+        });
+      });
+      const pct = Math.round((answered / 50) * 100);
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('progress-label').textContent = `Progress: ${answered} / 50 questions answered (${pct}%)`;
+    }
+
+    function startTimer() {
+      if (timerStarted) return;
+      timerStarted = true;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (timeRemaining > 0) {
+          timeRemaining--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          showToast('Time is up! Submitting your worksheet...', '⏰');
+          submitWorksheet();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timeRemaining / 60);
+      const s = timeRemaining % 60;
+      const str = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      document.getElementById('timer-display').textContent = str;
+      const badge = document.getElementById('timer-badge');
+      if (timeRemaining <= 300) {
+        badge.classList.add('text-rose-300', 'border-rose-400');
+      }
+    }
+
+    function startActivity1() {
+      const name = document.getElementById('student-name').value.trim();
+      const date = document.getElementById('student-date').value;
+      if (!name || !date) {
+        showToast('Please enter your name and select a date before starting.', '⚠️');
+        return;
+      }
+      startTimer();
+      goToSection(1);
+    }
+
+    function goToSection(secNum) {
+      currentSection = secNum;
+      const intro = document.getElementById('intro-section');
+      const passagesWrap = document.getElementById('passages-container');
+      const results = document.getElementById('results-section');
+      const indicator = document.getElementById('section-indicator');
+
+      intro.classList.add('hidden');
+      passagesWrap.classList.add('hidden');
+      results.classList.add('hidden');
+      document.querySelectorAll('.passage-section').forEach((s) => s.classList.add('hidden'));
+
+      if (secNum === 0) {
+        intro.classList.remove('hidden');
+        indicator.textContent = 'Introduction';
+      } else if (secNum >= 1 && secNum <= 5) {
+        passagesWrap.classList.remove('hidden');
+        const target = document.getElementById(`passage-section-${secNum}`);
+        if (target) target.classList.remove('hidden');
+        indicator.textContent = `Passage ${secNum} of 5`;
+      } else if (secNum === 6) {
+        results.classList.remove('hidden');
+        indicator.textContent = 'Results Report';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reviewPassagesFromResults() {
+      goToSection(1);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+      if (currentSection === 6) {
+        renderCharts(window._lastPassageScores || [0, 0, 0, 0, 0], window._lastCounts || [0, 0, 50]);
+      }
+    }
+
+    // =========================================================================
+    // SUBMIT, RESULTS, CHARTS & 8 RECOMMENDATIONS
+    // =========================================================================
+    function getCEFR(percent) {
+      if (percent >= 88) return { level: 'C1', desc: 'Advanced' };
+      if (percent >= 74) return { level: 'B2', desc: 'Upper Intermediate' };
+      if (percent >= 55) return { level: 'B1', desc: 'Intermediate' };
+      return { level: 'A2', desc: 'Elementary' };
+    }
+
+    function submitWorksheet() {
+      if (timerInterval) clearInterval(timerInterval);
+
+      const name = document.getElementById('student-name').value.trim() || 'Student';
+      const date = document.getElementById('student-date').value || new Date().toISOString().split('T')[0];
+
+      const elapsed = TOTAL_SECONDS - timeRemaining;
+      const eMin = Math.floor(elapsed / 60);
+      const eSec = elapsed % 60;
+      const rMin = Math.floor(timeRemaining / 60);
+      const rSec = timeRemaining % 60;
+
+      document.getElementById('res-name').textContent = name;
+      document.getElementById('res-date').textContent = date;
+      document.getElementById('res-time-used').textContent = `${eMin}m ${eSec}s`;
+      document.getElementById('res-time-left').textContent = `${rMin}m ${rSec}s`;
+
+      let totalCorrect = 0;
+      let totalIncorrect = 0;
+      let totalUnanswered = 0;
+      const passageScores = [];
+      const skillStats = {};
+
+      shuffledQuestions.forEach((p, pIdx) => {
+        let pCorrect = 0;
+        p.forEach((qObj) => {
+          if (!skillStats[qObj.skill]) skillStats[qObj.skill] = { correct: 0, total: 0 };
+          skillStats[qObj.skill].total++;
+
+          const correctIdx = qObj.options.findIndex((o) => o.isCorrect);
+          if (qObj.selected === null) {
+            totalUnanswered++;
+          } else if (qObj.selected === correctIdx) {
+            pCorrect++;
+            totalCorrect++;
+            skillStats[qObj.skill].correct++;
+          } else {
+            totalIncorrect++;
+          }
+        });
+        passageScores.push(pCorrect);
+      });
+
+      const percent = Math.round((totalCorrect / 50) * 100);
+      const cefr = getCEFR(percent);
+
+      document.getElementById('res-total-score').textContent = `${totalCorrect} / 50`;
+      document.getElementById('res-percent').textContent = `${percent}% Accuracy`;
+      document.getElementById('res-cefr').textContent = cefr.level;
+      document.getElementById('res-cefr-desc').textContent = cefr.desc;
+      document.getElementById('res-correct-count').textContent = totalCorrect;
+      document.getElementById('res-wrong-count').textContent = `${totalIncorrect} / ${totalUnanswered}`;
+
+      // Overall Feedback
+      let feedbackMsg = '';
+      if (percent >= 88) {
+        feedbackMsg = `Outstanding work, ${name}! You demonstrated strong academic reading comprehension across all five TOEFL ITP passages. Keep sharpening your inference and time-management strategies for peak test-day performance.`;
+      } else if (percent >= 74) {
+        feedbackMsg = `Solid performance, ${name}! You understand main ideas and explicit details well. Focusing on tricky vocabulary-in-context and inference questions will push you into the C1 range.`;
+      } else if (percent >= 55) {
+        feedbackMsg = `Good progress, ${name}! You have a solid foundation, and targeted practice on your lower-scoring passages will help raise your accuracy and confidence significantly.`;
+      } else {
+        feedbackMsg = `Nice effort completing the worksheet, ${name}! Use the passage breakdowns and 8 recommendations below to practice skimming for main ideas, spotting keywords, and managing your reading pace.`;
+      }
+      document.getElementById('res-overall-feedback').textContent = feedbackMsg;
+
+      // Render Activity-by-Activity Grid
+      const grid = document.getElementById('res-passages-grid');
+      grid.innerHTML = '';
+      const colors = ['bg-dolphin-aqua', 'bg-dolphin-orange', 'bg-dolphin-navy', 'bg-emerald-500', 'bg-amber-500'];
+
+      passageScores.forEach((score, i) => {
+        const pct = score * 10;
+        let note = 'Great command of this passage!';
+        if (score < 6) note = 'Review this passage carefully and re-read topic sentences.';
+        else if (score < 8) note = 'Good understanding; double-check vocabulary and inference items.';
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+        card.innerHTML = `
+          <div class="flex justify-between items-center mb-2">
+            <span class="font-display font-bold text-sm text-dolphin-navy dark:text-cyan-200">${PASSAGES_DATA[i].title}</span>
+            <span class="font-bold text-sm text-dolphin-orange">${score} / 10</span>
+          </div>
+          <div class="w-full h-3 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden mb-2">
+            <div class="h-full ${colors[i]} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300">${note}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Build 8 Specific Recommendations
+      const lowestIdx = passageScores.indexOf(Math.min(...passageScores));
+      const lowestPassage = PASSAGES_DATA[lowestIdx].topic;
+      const skillEntries = Object.entries(skillStats).map(([k, v]) => ({
+        skill: k,
+        pct: Math.round((v.correct / v.total) * 100)
+      }));
+      skillEntries.sort((a, b) => a.pct - b.pct);
+      const weakestSkill = skillEntries[0] ? skillEntries[0].skill : 'Inference';
+
+      const recs = [
+        `Revisit <strong>${lowestPassage}</strong> (your lowest-scoring passage at ${passageScores[lowestIdx]}/10) and summarize each paragraph in one short sentence.`,
+        `Target <strong>${weakestSkill}</strong> questions first during practice sessions, as that was your lowest accuracy skill category.`,
+        totalUnanswered > 0
+          ? `You left <strong>${totalUnanswered} question(s) unanswered</strong>. On TOEFL ITP, never leave blanks—eliminate two choices and make an educated guess.`
+          : `You answered all 50 questions! Keep up that strong pacing so you never leave points on the table.`,
+        `For <strong>Vocabulary in Context</strong> items, plug each answer choice directly into the sentence to verify tone and logical fit.`,
+        `When tackling <strong>Reference</strong> questions (e.g., "they," "which"), read the sentence immediately before the pronoun to match singular/plural nouns.`,
+        `Use the <strong>11-minute rule</strong>: aim to spend about 10–11 minutes per passage so you finish all 50 questions comfortably within 55 minutes.`,
+        `Practice reading <strong>academic articles</strong> on science, history, and technology for 15 minutes daily to boost reading speed and comfort.`,
+        `Review your <strong>${cefr.level} (${cefr.desc})</strong> level by annotating keywords in questions before scanning the passage for matching synonyms.`
+      ];
+
+      const recContainer = document.getElementById('res-recommendations');
+      recContainer.innerHTML = '';
+      recs.forEach((text, i) => {
+        const div = document.createElement('div');
+        div.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border-l-4 border-dolphin-aqua flex items-start gap-3 shadow-sm';
+        div.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-full bg-dolphin-orange text-white font-display font-bold text-xs flex items-center justify-center mt-0.5">${i + 1}</span>
+          <p class="text-sm text-slate-700 dark:text-slate-200 leading-snug">${text}</p>
+        `;
+        recContainer.appendChild(div);
+      });
+
+      window._lastPassageScores = passageScores;
+      window._lastCounts = [totalCorrect, totalIncorrect, totalUnanswered];
+
+      goToSection(6);
+      setTimeout(() => renderCharts(passageScores, [totalCorrect, totalIncorrect, totalUnanswered]), 80);
+    }
+
+    function renderCharts(passageScores, counts) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#e2e8f0' : '#1e293b';
+      const gridColor = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)';
+
+      const barCtx = document.getElementById('passageBarChart').getContext('2d');
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Passage 1', 'Passage 2', 'Passage 3', 'Passage 4', 'Passage 5'],
+          datasets: [{
+            label: 'Score (out of 10)',
+            data: passageScores,
+            backgroundColor: ['#008E97', '#FC4C02', '#005778', '#10b981', '#f59e0b'],
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 10,
+              ticks: { color: textColor, stepSize: 2 },
+              grid: { color: gridColor }
+            },
+            x: {
+              ticks: { color: textColor, font: { weight: 'bold' } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      const dCtx = document.getElementById('breakdownDoughnutChart').getContext('2d');
+      if (doughnutChartInstance) doughnutChartInstance.destroy();
+      doughnutChartInstance = new Chart(dCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Correct', 'Incorrect', 'Unanswered'],
+          datasets: [{
+            data: counts,
+            backgroundColor: ['#10b981', '#ef4444', '#f59e0b'],
+            borderWidth: 2,
+            borderColor: isDark ? '#0f172a' : '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: textColor, font: { weight: 'bold' }, padding: 14 }
+            }
+          }
+        }
+      });
+    }
+
+    function printResults() {
+      window.scrollTo(0, 0);
+      setTimeout(() => window.print(), 100);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', initQuizData);
+  </script>
+</body>
+</html>
